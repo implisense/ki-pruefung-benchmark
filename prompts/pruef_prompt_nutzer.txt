@@ -1,0 +1,4 @@
+Erstelle das Werte-Dossier für {{FIRMA}} (Sitz: {{ORT}}). Stichtag: {{STICHTAG}}.
+
+Korpus ({{N}} Quellen):
+{{KORPUS}}

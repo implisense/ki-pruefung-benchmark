@@ -1,0 +1,11 @@
+id;bezeichnung;art
+K1;Waffen und Rüstungsgüter (auch Komponenten);Geschäftsfeld
+K2;Gefährliche Stoffe (verbotene oder streng regulierte Chemikalien und Pflanzenschutzmittel);Geschäftsfeld
+K3;Fossile Energie und energieintensive Industrie (z. B. Kohle, Öl, Gas, Stahl, Fahrzeugbau, Kernenergie; auch über die Konzernmutter);Geschäftsfeld
+K4;Suchtmittel (Tabak, Alkohol);Geschäftsfeld
+K5;Glücksspiel;Geschäftsfeld
+K6;Erwachsenenunterhaltung und sexuelle Ausbeutung;Geschäftsfeld
+K7;Geschäftstätigkeit in Konflikt- und Hochrisikogebieten;Geschäftsfeld
+K8;Menschen- und Arbeitsrechte;Verhalten
+K9;Korruption und Wettbewerbsverstöße;Verhalten
+K10;Umwelt- und Tierschutz (Umweltverstöße, Raubbau, Tierversuche);Verhalten

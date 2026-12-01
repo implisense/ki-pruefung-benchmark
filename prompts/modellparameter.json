@@ -1,0 +1,91 @@
+{
+ "stand": "2026-12-01",
+ "laeufe_je_firma_und_modell": 3,
+ "teilnehmer": [
+  {
+   "name": "claude-opus-5.5",
+   "modell_id": "claude-opus-5-5",
+   "familie": "anthropic",
+   "zugang": "Schnittstelle des Anbieters",
+   "stapelverarbeitung": true,
+   "max_tokens": 32000,
+   "parameter": {
+    "output_config": {
+     "effort": "high"
+    }
+   },
+   "preis_usd_je_mio_tokens_eingabe_ausgabe": [
+    4.0,
+    20.0
+   ]
+  },
+  {
+   "name": "gpt-6.2-astra",
+   "modell_id": "gpt-6.2-astra",
+   "familie": "openai",
+   "zugang": "Schnittstelle des Anbieters",
+   "stapelverarbeitung": true,
+   "max_tokens": 32000,
+   "parameter": {
+    "reasoning_effort": "high"
+   },
+   "preis_usd_je_mio_tokens_eingabe_ausgabe": [
+    8.0,
+    40.0
+   ]
+  },
+  {
+   "name": "glm-5.3",
+   "modell_id": "z-ai/glm-5.3",
+   "familie": "zhipu",
+   "zugang": "OpenRouter",
+   "stapelverarbeitung": false,
+   "max_tokens": 48000,
+   "parameter": {
+    "reasoning": {
+     "effort": "high"
+    }
+   },
+   "preis_usd_je_mio_tokens_eingabe_ausgabe": [
+    0.0699,
+    1.4
+   ]
+  }
+ ],
+ "referenz": {
+  "name": "claude-fable-5.2",
+  "modell_id": "claude-fable-5-2",
+  "familie": "anthropic",
+  "zugang": "Schnittstelle des Anbieters",
+  "stapelverarbeitung": true,
+  "max_tokens": 32000,
+  "parameter": {
+   "output_config": {
+    "effort": "high"
+   }
+  },
+  "preis_usd_je_mio_tokens_eingabe_ausgabe": [
+   8.0,
+   40.0
+  ]
+ },
+ "richter": [
+  {
+   "name": "grok-4.7",
+   "modell_id": "x-ai/grok-4.7",
+   "familie": "xai",
+   "zugang": "OpenRouter",
+   "stapelverarbeitung": false,
+   "max_tokens": 16000,
+   "parameter": {
+    "reasoning": {
+     "effort": "high"
+    }
+   },
+   "preis_usd_je_mio_tokens_eingabe_ausgabe": [
+    2.0,
+    6.0
+   ]
+  }
+ ]
+}
