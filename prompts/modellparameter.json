@@ -46,10 +46,7 @@
      "effort": "high"
     }
    },
-   "preis_usd_je_mio_tokens_eingabe_ausgabe": [
-    0.0699,
-    1.4
-   ]
+   "kosten": "wie von OpenRouter je Aufruf abgerechnet"
   }
  ],
  "referenz": {
@@ -82,10 +79,7 @@
      "effort": "high"
     }
    },
-   "preis_usd_je_mio_tokens_eingabe_ausgabe": [
-    2.0,
-    6.0
-   ]
+   "kosten": "wie von OpenRouter je Aufruf abgerechnet"
   }
  ]
 }

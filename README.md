@@ -32,7 +32,7 @@ Jede gelbe oder rote Ampel braucht ein wörtliches Zitat aus den Quellen. Der te
 - **Drei Modelle:** Claude Opus 5.5 (Anthropic), GPT-6.2 Astra (OpenAI) und GLM-5.3 (Z.ai, offene Gewichte). Gleicher Prompt, je drei Läufe pro Firma, zusammen 225 Dossiers. Parameter in [`prompts/modellparameter.json`](prompts/modellparameter.json).
 - **Referenz:** Claude Fable 5.2 hat je Firma und Kriterium festgelegt, welche Ampel aus den Quellen begründbar ist, jeweils mit wörtlicher Fundstelle. Eine mechanische Prüfung stellte sicher, dass jede Fundstelle wörtlich in der genannten Quelle steht. Die Referenz enthält 63 Befunde (23 rot, 40 gelb) und 23 Vermerke zu Namensvettern. Sie wurde ohne Korrektur von Hand übernommen.
 - **Selbstkonsistenz der Referenz:** Ein zweiter, unabhängiger Durchgang desselben Modells auf 10 Firmen ergibt in 98 % der 100 Urteile dieselbe Ampel (gewichtetes Kappa 0,98).
-- **Vorab festgelegt:** Quellen, Prompts, Referenz und Modellparameter wurden vor dem ersten Lauf eingefroren, siehe [`pruefsummen.txt`](pruefsummen.txt).
+- **Vorab festgelegt:** Quellen, Prompts, Referenz und Modellparameter wurden vor dem ersten Wertungslauf eingefroren, siehe [`pruefsummen.txt`](pruefsummen.txt). Vorab festgelegt war auch der Hauptvergleich (Quote übersehener Befunde, Holm-korrigiert). Die Aufteilung nach roten und gelben Befunden, die Tabelle je Kriterium und die Zeile „nur lesbare Antworten gewertet“ sind nachträgliche Auswertungen.
 - **Statistik:** 95-%-Intervalle per Bootstrap über Firmen (2.000 Ziehungen). Die drei Läufe einer Firma sind nicht unabhängig, deshalb werden Firmen gezogen, nicht Läufe. Paarvergleiche laufen über dieselben Firmen. Hauptvergleich ist die Quote übersehener Befunde, Holm-korrigiert über die drei Modellpaare.
 - **Zweite Meinung:** Ein Richtermodell aus einer vierten Modellfamilie (Grok 4.7, xAI) hat je Modell die 25 Dossiers des ersten Laufs blind bewertet.
 
@@ -50,10 +50,10 @@ Jede gelbe oder rote Ampel braucht ein wörtliches Zitat aus den Quellen. Der te
 | Gleiche Ampel in allen drei Läufen | 95 % | 98 % | 84 % |
 | Lesbare Antworten | 100 % | 100 % | 92 % |
 | Zitate wörtlich in den Quellen ¹ | 100 % | 100 % | 90 % |
-| Kosten je Dossier in USD ¹ | 0,31 | 0,26 | 0,02 |
+| Kosten je Dossier in USD ¹ | 0,31 | 0,26 | 0,06 |
 | Tokens je Dossier, Eingabe / Ausgabe ¹ | 78.923 / 15.044 | 41.683 / 4.907 | 44.997 / 11.662 |
 
-In eckigen Klammern 95-%-Intervalle. Zeilen mit ¹ lassen sich aus diesem Repository nicht vollständig nachrechnen: Die Zählung je Lauf steht in [`ergebnisse/laeufe.csv`](ergebnisse/laeufe.csv), sie selbst braucht aber die Quellentexte. Kosten nach Listenpreis vom 01.12.2026; Opus 5.5 und GPT-6.2 Astra liefen über die Stapelverarbeitung der Anbieter zum halben Preis, im Direktaufruf kosten sie das Doppelte.
+In eckigen Klammern 95-%-Intervalle. Zeilen mit ¹ lassen sich aus diesem Repository nicht vollständig nachrechnen: Die Zählung je Lauf steht in [`ergebnisse/laeufe.csv`](ergebnisse/laeufe.csv), sie selbst braucht aber die Quellentexte. Kosten: Opus 5.5 und GPT-6.2 Astra nach Listenpreis vom 01.12.2026 über die Stapelverarbeitung der Anbieter zum halben Preis, im Direktaufruf kosten sie das Doppelte. GLM-5.3 lief über OpenRouter, angegeben sind die dort abgerechneten Kosten.
 
 **Paarvergleich der übersehenen Befunde**
 
@@ -121,6 +121,7 @@ Noten von 1 (unbrauchbar) bis 5 (sehr gut), Mittel über 25 Dossiers je Modell. 
 4. **Selbstkonsistenz ist nicht Richtigkeit.** Zwei Durchgänge desselben Modells zeigen, dass die Referenz stabil ist, nicht dass sie stimmt.
 5. **Ein Prompt, eine Sprache, ein Zeitpunkt.** Der Prompt wurde zuvor an anderen Firmen entwickelt, unter anderem mit Ausgaben einer kleineren Variante von GLM-5.3. Modelle und Preise ändern sich innerhalb von Monaten.
 6. **Nur die Auswertung, nicht die Suche.** Was nicht in den Quellen steht, kann kein Modell finden.
+7. **Technische Testläufe an einer der 25 Firmen.** Vor dem Einfrieren lief mit einer der 25 Firmen je ein Testlauf der drei Teilnehmer und des Richters, um die Schnittstellen zu prüfen. Der Prüf-Prompt wurde danach nicht mehr verändert, die Testläufe gehen nicht in die Wertung ein.
 
 ## Inhalt des Repositorys
 
@@ -149,7 +150,7 @@ Ein ausführlicher Bericht und Blogbeiträge zu den Ergebnissen sind in Vorberei
 
 ## Transparenz
 
-Der Vergleich wurde mit Unterstützung von Claude (Anthropic) aufgebaut, und die Referenz stammt von einem Claude-Modell. Die gesamte Messung (Recherche und Modellaufrufe) hat rund 85 US-Dollar gekostet.
+Der Vergleich wurde mit Unterstützung von Claude (Anthropic) aufgebaut, und die Referenz stammt von einem Claude-Modell. Die gesamte Messung (Recherche und Modellaufrufe) hat rund 90 US-Dollar gekostet.
 
 ## Lizenz
 
